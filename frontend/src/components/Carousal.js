@@ -1,16 +1,32 @@
-import React from "react";
-import alfam from "../assets/images/alfam.jpg";
+import React, { useEffect, useRef } from "react";
+import * as bootstrap from "bootstrap";
+import drink from "../assets/images/drink.jpg";
 import burger from "../assets/images/burger.jpg";
 import biriyani from "../assets/images/biriyani.jpg";
+import ticka from "../assets/images/ticka.jpg";
 
 export default function Carousal() {
+  const carouselRef = useRef(null);
+
+  useEffect(() => {
+    const carouselInstance = new bootstrap.Carousel(carouselRef.current, {
+      interval: 40000,
+      pause: false,
+      ride: "carousel",
+      wrap: true,
+    });
+
+    return () => {
+      carouselInstance.dispose();
+    };
+  }, []);
+
   return (
     <div>
       <div
+        ref={carouselRef}
         id="carouselExampleFade"
         className="carousel slide carousel-fade position-relative"
-        data-bs-ride="carousel"
-        style={{objectFit:"contain !important"}}
       >
         {/* Search Bar */}
         <div
@@ -20,53 +36,41 @@ export default function Carousal() {
             width: "70%",
             bottom: "40px",
             
-            
           }}
         >
           <form className="d-flex">
             <input
-              className="form-control me-2 "
+              className="form-control me-2"
               type="search"
               placeholder="Search Food..."
               aria-label="Search"
-              style={{opacity:"0.7",filter:"brightness(50%)"}}
+              style={{ opacity: "0.7", filter: "brightness(50%)" }}
             />
             <button
-  className="btn"
-  type="submit"
-  style={{
-    color: "#ffffff",
-    border: "2px solid #6F1D1B",
-    backgroundColor: "#6F1D1B"
-    
-  }}
->
-  Search
-</button>
+              className="btn"
+              type="submit"
+              style={{
+                color: "#040404",
+                border: "2px solid #ffffff",
+                backgroundColor: "#ffffff",
+                opacity: 0.8,
+                fontWeight: "bold",
+              }}
+            >
+              Search
+            </button>
           </form>
         </div>
 
         {/* Carousel Images */}
-        <div className="carousel-inner" id="carousel">
-          <div className="carousel-item active">
-            <img
-              src={alfam}
-              className="d-block w-100"
-              style={{
-                height: "500px",
-                objectFit: "cover",
-                filter: "brightness(60%)",
-              }}
-              alt="Alfam"
-            />
-          </div>
+        <div className="carousel-inner">
 
-          <div className="carousel-item">
+          <div className="carousel-item active">
             <img
               src={burger}
               className="d-block w-100"
               style={{
-                height: "500px",
+                height: "600px",
                 objectFit: "cover",
                 filter: "brightness(60%)",
               }}
@@ -74,16 +78,46 @@ export default function Carousal() {
             />
           </div>
 
+
+          <div className="carousel-item">
+            <img
+              src={drink}
+              className="d-block w-100"
+              style={{
+                height: "600px",
+                objectFit: "cover",
+                objectPosition: "bottom",
+                filter: "brightness(60%)",
+              }}
+              alt="Drink"
+            />
+          </div>
+
+          
+
           <div className="carousel-item">
             <img
               src={biriyani}
               className="d-block w-100"
               style={{
-                height: "500px",
+                height: "600px",
                 objectFit: "cover",
                 filter: "brightness(60%)",
               }}
               alt="Biriyani"
+            />
+          </div>
+
+          <div className="carousel-item">
+            <img
+              src={ticka}
+              className="d-block w-100"
+              style={{
+                height: "600px",
+                objectFit: "cover",
+                filter: "brightness(60%)",
+              }}
+              alt="Ticka"
             />
           </div>
         </div>
@@ -95,10 +129,7 @@ export default function Carousal() {
           data-bs-target="#carouselExampleFade"
           data-bs-slide="prev"
         >
-          <span
-            className="carousel-control-prev-icon"
-            aria-hidden="true"
-          ></span>
+          <span className="carousel-control-prev-icon" aria-hidden="true"></span>
           <span className="visually-hidden">Previous</span>
         </button>
 
@@ -109,10 +140,7 @@ export default function Carousal() {
           data-bs-target="#carouselExampleFade"
           data-bs-slide="next"
         >
-          <span
-            className="carousel-control-next-icon"
-            aria-hidden="true"
-          ></span>
+          <span className="carousel-control-next-icon" aria-hidden="true"></span>
           <span className="visually-hidden">Next</span>
         </button>
       </div>
