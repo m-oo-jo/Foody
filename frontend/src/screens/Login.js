@@ -52,16 +52,16 @@ export default function Login() {
   return (
     <>
       <div
-        className="container d-flex justify-content-center align-items-center"
+        className=" d-flex justify-content-center align-items-center login-bg"
         style={{ minHeight: "100vh" }}
       >
-        <div className="col-md-6">
-          <h2
+        <div className="glass-box">
+          <h3
             className="text-center mb-4"
             style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: "bold" }}
           >
             Login
-          </h2>
+          </h3>
           <form onSubmit={handleSubmit}>
             <div className="mb-3">
               <label htmlFor="exampleInputEmail1" className="form-label">

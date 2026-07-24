@@ -56,15 +56,15 @@ export default function SignUp() {    //Store all input field values in a single
 
   return (
     <>
-      <div className="container d-flex justify-content-center align-items-center"
+      <div className="d-flex justify-content-center align-items-center login-bg"
         style={{ minHeight: "100vh" }}>
-          <div className="col-md-6">
-          <h2
+          <div className="glass-box">
+          <h3
             className="text-center mb-4"
             style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: "bold" }}
           >
             SignUp
-          </h2>
+          </h3>
         <form onSubmit={handleSubmit}>
           <div className="mb-3">
             <label htmlFor="Name" className="form-label">

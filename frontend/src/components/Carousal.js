@@ -5,7 +5,7 @@ import burger from "../assets/images/burger.jpg";
 import biriyani from "../assets/images/biriyani.jpg";
 import ticka from "../assets/images/ticka.jpg";
 
-export default function Carousal() {
+export default function Carousal({ search, setSearch }) {
   const carouselRef = useRef(null);
 
   useEffect(() => {
@@ -35,36 +35,24 @@ export default function Carousal() {
             zIndex: 10,
             width: "70%",
             bottom: "40px",
-            
           }}
         >
-          <form className="d-flex">
+          <form className="d-flex justify-content-center">
             <input
               className="form-control me-2"
               type="search"
               placeholder="Search Food..."
               aria-label="Search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
               style={{ opacity: "0.7", filter: "brightness(50%)" }}
             />
-            <button
-              className="btn"
-              type="submit"
-              style={{
-                color: "#040404",
-                border: "2px solid #ffffff",
-                backgroundColor: "#ffffff",
-                opacity: 0.8,
-                fontWeight: "bold",
-              }}
-            >
-              Search
-            </button>
+            
           </form>
         </div>
 
         {/* Carousel Images */}
         <div className="carousel-inner">
-
           <div className="carousel-item active">
             <img
               src={burger}
@@ -77,7 +65,6 @@ export default function Carousal() {
               alt="Burger"
             />
           </div>
-
 
           <div className="carousel-item">
             <img
@@ -92,8 +79,6 @@ export default function Carousal() {
               alt="Drink"
             />
           </div>
-
-          
 
           <div className="carousel-item">
             <img
@@ -129,7 +114,10 @@ export default function Carousal() {
           data-bs-target="#carouselExampleFade"
           data-bs-slide="prev"
         >
-          <span className="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span
+            className="carousel-control-prev-icon"
+            aria-hidden="true"
+          ></span>
           <span className="visually-hidden">Previous</span>
         </button>
 
@@ -140,7 +128,10 @@ export default function Carousal() {
           data-bs-target="#carouselExampleFade"
           data-bs-slide="next"
         >
-          <span className="carousel-control-next-icon" aria-hidden="true"></span>
+          <span
+            className="carousel-control-next-icon"
+            aria-hidden="true"
+          ></span>
           <span className="visually-hidden">Next</span>
         </button>
       </div>

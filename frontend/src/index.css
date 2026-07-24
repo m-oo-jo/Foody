@@ -6,14 +6,13 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: black;
-
- font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif!important;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
 #carousal {
   max-height: 500px;
 }
