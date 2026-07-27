@@ -10,7 +10,7 @@ export default function Carousal({ search, setSearch }) {
 
   useEffect(() => {
     const carouselInstance = new bootstrap.Carousel(carouselRef.current, {
-      interval: 40000,
+      interval: 6000,
       pause: false,
       ride: "carousel",
       wrap: true,

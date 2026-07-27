@@ -1,12 +1,19 @@
-import React from "react";
-import { Link,useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import Badge from "react-bootstrap/Badge";
+import Modal from "../Model";
+import Cart from "../screens/Cart";
+import { useCart } from "./ContextReducer";
 
 export default function Navbar() {
- const navigate=useNavigate();
- const handleLogout=()=>{
-      localStorage.removeItem("authToken");
-      navigate("/Login")
- }
+  let data = useCart();
+  const [cartView, setCartView] = useState(false);
+
+  const navigate = useNavigate();
+  const handleLogout = () => {
+    localStorage.removeItem("authToken");
+    navigate("/Login");
+  };
 
   return (
     <div>
@@ -45,13 +52,23 @@ export default function Navbar() {
               </Link>
 
               {localStorage.getItem("authToken") ? (
-                <Link className="nav-link " aria-current="page" to="/">
+                <Link
+                  className=" btn nav-link "
+                  aria-current="page"
+                  to="/MyOrder"
+                 
+                >
                   My Orders
                 </Link>
               ) : (
                 ""
               )}
             </div>
+            {cartView ? (
+              <Modal onClose={() => setCartView(false)}>
+                <Cart />
+              </Modal>
+            ) : null}
             <div className="d-flex ms-auto mx-4">
               {!localStorage.getItem("authToken") ? (
                 <div>
@@ -70,12 +87,26 @@ export default function Navbar() {
                 </div>
               ) : (
                 <div>
-                <div className="btn bg-white text-dark mx-1 ms-3">
-                  mycart
+                  <div
+                    className="btn bg-white text-dark mx-1 ms-3"
+                    onClick={() => {
+                      setCartView(true);
+                    }}
+                  >
+                    mycart{" "}
+                    {data.length > 0 && (
+                      <Badge pill bg="danger">
+                        {data.length}
+                      </Badge>
+                    )}
+                  </div>
+                  <div
+                    className="btn bg-white text-dark mx-1 ms-3"
+                    onClick={handleLogout}
+                  >
+                    Logout
+                  </div>
                 </div>
-                <div className="btn bg-white text-dark mx-1 ms-3"  onClick={handleLogout}>
-                  Logout
-                </div></div>
               )}
             </div>
           </div>

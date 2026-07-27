@@ -34,6 +34,7 @@ export default function Login() {
         // If login failed, show an alert
         alert("Enter valied credentials");
       } else {
+        localStorage.setItem("userEmail",credentials.email)
         localStorage.setItem("authToken",json.authToken)
         console.log(localStorage.getItem("authToken"))
         navigate("/");
@@ -99,7 +100,7 @@ export default function Login() {
               Login
             </button>
 
-            <Link to="/SignUp" className="btn btn-secondary m-3">
+            <Link to="/SignUp" className="btn btn-dark m-3">
               New User
             </Link>
           </form>

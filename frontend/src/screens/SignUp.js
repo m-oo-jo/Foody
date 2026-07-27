@@ -140,7 +140,7 @@ export default function SignUp() {    //Store all input field values in a single
           <Link
             to="/Login"
             className="m-3 btn"
-            style={{ backgroundColor: "gray", color: "white" }}
+            style={{ backgroundColor: "black", color: "white" }}
           >
             Already a user
           </Link>
